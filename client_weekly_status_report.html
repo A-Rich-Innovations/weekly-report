@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Weekly Status Report</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap');
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --gold: #B8932A;
+      --gold-light: #D4A93A;
+      --gold-bg: #F5E9C8;
+      --dark: #1a1a1a;
+      --mid: #444;
+      --light: #888;
+      --border: #ccc;
+      --bg: #f9f9f7;
+      --white: #ffffff;
+      --risk-red: #c0392b;
+      --risk-amber: #e67e22;
+      --risk-green: #27ae60;
+    }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .page {
+      width: 850px;
+      margin: 24px auto;
+      background: var(--white);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.12);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    /* ── HEADER ── */
+    .report-header {
+      background: #e8e8e8;
+      padding: 18px 28px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .report-header h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: 0.5px;
+    }
+
+    .logo-box {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .logo-box img {
+      max-height: 100%;
+      max-width: 150px;
+      object-fit: contain;
+    }
+
+    .owner-line {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .owner-line input {
+      border: none;
+      border-bottom: 1.5px solid var(--mid);
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      width: 220px;
+      padding: 2px 4px;
+      outline: none;
+      color: var(--dark);
+    }
+
+    .owner-line input:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    /* ── SECTION HEADER BAND ── */
+    .section-band {
+      background: #d0d0d0;
+      padding: 9px 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-band .arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 3px solid var(--dark);
+      border-bottom: 3px solid var(--dark);
+      transform: rotate(-45deg) translateY(-2px);
+      display: inline-block;
+    }
+
+    .section-band h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: 0.3px;
+    }
+
+    .section-band.gold-band {
+      background: var(--gold);
+    }
+
+    .section-band.gold-band h2 {
+      color: var(--white);
+    }
+
+    .section-band.gold-band .arrow {
+      border-right-color: var(--white);
+      border-bottom-color: var(--white);
+    }
+
+    /* ── FORM BODY ── */
+    .form-body {
+      padding: 20px 28px;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .field-row label {
+      font-weight: 600;
+      white-space: nowrap;
+      min-width: 170px;
+      font-size: 12.5px;
+      color: var(--mid);
+    }
+
+    .field-row input,
+    .field-row textarea {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--dark);
+      outline: none;
+      resize: none;
+    }
+
+    .field-row input:focus,
+    .field-row textarea:focus {
+      background: #fffdf5;
+    }
+
+    .field-row.double {
+      flex-wrap: wrap;
+    }
+
+    .field-row.double textarea {
+      min-height: 36px;
+      width: 100%;
+    }
+
+    /* ── TWO-COL FIELDS ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 24px;
+    }
+
+    /* ── GOALS TABLE ── */
+    .goals-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+
+    .goals-table th {
+      background: var(--gold);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 8px 12px;
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .goals-table td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 0;
+    }
+
+    .goals-table td:last-child {
+      border-right: none;
+    }
+
+    .goals-table td input {
+      width: 100%;
+      border: none;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      background: transparent;
+    }
+
+    .goals-table td input:focus {
+      background: #fffdf5;
+    }
+
+    .goals-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ── CHECKLIST ── */
+    .checklist {
+      list-style: none;
+      padding: 6px 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .checklist li input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .checklist li input[type="text"] {
+      flex: 1;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 2px 4px;
+      outline: none;
+    }
+
+    .checklist li input[type="text"]:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    /* ── TIMELINE TABLE ── */
+    .timeline-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+    }
+
+    .timeline-table th {
+      background: var(--gold);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 7px 10px;
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .timeline-table td {
+      border: 1px solid var(--border);
+      padding: 0;
+    }
+
+    .timeline-table td:first-child {
+      background: #f0f0ee;
+      font-weight: 600;
+      padding: 6px 10px;
+      font-size: 12px;
+      white-space: nowrap;
+      width: 80px;
+    }
+
+    .timeline-table td input {
+      width: 100%;
+      border: none;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+      background: transparent;
+    }
+
+    .timeline-table td input:focus {
+      background: #fffdf5;
+    }
+
+    .timeline-table tr:nth-child(even) td:not(:first-child) {
+      background: #fafafa;
+    }
+
+    /* ── WEEK STATUS SECTION ── */
+    .week-header {
+      background: #2c2c2c;
+      color: var(--white);
+      padding: 10px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .week-header label {
+      font-weight: 600;
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .week-header input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #666;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 13px;
+      width: 150px;
+      padding: 2px 4px;
+      outline: none;
+    }
+
+    .week-header input:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      background: #f5f5f3;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-row span {
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--mid);
+      margin-right: 4px;
+    }
+
+    .status-btn {
+      padding: 5px 16px;
+      border: 2px solid transparent;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: all 0.15s;
+      background: #e0e0de;
+      color: var(--mid);
+    }
+
+    .status-btn.on-track {
+      border-color: var(--risk-green);
+    }
+
+    .status-btn.on-track.active {
+      background: var(--risk-green);
+      color: white;
+    }
+
+    .status-btn.at-risk {
+      border-color: var(--risk-amber);
+    }
+
+    .status-btn.at-risk.active {
+      background: var(--risk-amber);
+      color: white;
+    }
+
+    .status-btn.on-hold {
+      border-color: var(--risk-red);
+    }
+
+    .status-btn.on-hold.active {
+      background: var(--risk-red);
+      color: white;
+    }
+
+    .status-btn:hover {
+      filter: brightness(0.95);
+    }
+
+    /* ── TASKS TABLE ── */
+    .tasks-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+    }
+
+    .tasks-table th {
+      background: #3a3a3a;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 11px;
+      padding: 7px 10px;
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .tasks-table td {
+      border: 1px solid var(--border);
+      padding: 0;
+    }
+
+    .tasks-table td input {
+      width: 100%;
+      border: none;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+      background: transparent;
+    }
+
+    .tasks-table td input:focus {
+      background: #fffdf5;
+    }
+
+    .tasks-table tr:nth-child(even) td {
+      background: #fafafa;
+    }
+
+    .tasks-table tr:nth-child(even) td input:focus {
+      background: #fffdf5;
+    }
+
+    .add-row-btn {
+      margin: 6px 0 0;
+      background: none;
+      border: 1px dashed var(--border);
+      width: 100%;
+      padding: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--light);
+      border-radius: 2px;
+      transition: all 0.15s;
+    }
+
+    .add-row-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: #fffdf5;
+    }
+
+    /* ── TEXT AREAS ── */
+    .full-textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      resize: vertical;
+      min-height: 54px;
+      outline: none;
+      color: var(--dark);
+      background: transparent;
+    }
+
+    .full-textarea:focus {
+      border-color: var(--gold);
+      background: #fffdf5;
+    }
+
+    /* ── ESCALATION BOX ── */
+    .escalation-box {
+      border: 1px solid #e0b0a0;
+      border-left: 4px solid var(--risk-red);
+      background: #fff8f7;
+      border-radius: 2px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+
+    .escalation-box .esc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 20px;
+      margin-top: 10px;
+    }
+
+    /* ── CONFIDENCE ── */
+    .confidence-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    .conf-option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .conf-emoji {
+      font-size: 28px;
+      opacity: 0.35;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .conf-option input {
+      display: none;
+    }
+
+    .conf-option input:checked+.conf-emoji {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+
+    .conf-label {
+      font-size: 10px;
+      color: var(--light);
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    /* ── SIGN OFF ── */
+    .signoff-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    /* ── PRINT ── */
+    @media print {
+      body {
+        background: white;
+      }
+
+      .page {
+        box-shadow: none;
+        margin: 0;
+        width: 100%;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .add-row-btn {
+        display: none !important;
+      }
+
+      /* Ensure checked emojis are visible on print */
+      .conf-option input:checked+.conf-emoji {
+        opacity: 1 !important;
+        transform: scale(1.15) !important;
+        filter: none !important;
+      }
+
+      .conf-option input:not(:checked)+.conf-emoji {
+        opacity: 0.2 !important;
+      }
+    }
+
+    /* ── PRINT BUTTON ── */
+    .print-bar {
+      width: 850px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    @media print {
+      .print-bar {
+        display: none !important;
+      }
+    }
+
+    .btn-action {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 3px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-print {
+      background: var(--gold);
+      color: white;
+    }
+
+    .btn-print:hover {
+      background: var(--gold-light);
+    }
+
+    .btn-clear {
+      background: #e0e0de;
+      color: var(--mid);
+    }
+
+    .btn-clear:hover {
+      background: #ccc;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 16px 0;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--light);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+      margin-top: 14px;
+    }
+
+    .phase-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--mid);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="print-bar no-print">
+    <button class="btn-action btn-clear" onclick="clearForm()">Clear Form</button>
+    <button class="btn-action btn-print" onclick="window.print()">🖨 Print / Save PDF</button>
+  </div>
+
+  <div class="page">
+
+    <!-- HEADER -->
+    <div class="report-header">
+      <div>
+        <h1>Client Weekly Status Report.</h1>
+        <div class="owner-line">
+          Account Owner: <input type="text" placeholder="Your name" id="account-owner">
+        </div>
+      </div>
+      <div class="logo-box">
+        <img src="ar-logo.png" alt="AR Logo">
+      </div>
+    </div>
+
+    <!-- CLIENT NAME BAND -->
+    <div class="section-band">
+      <span class="arrow"></span>
+      <h2>Client Name: <input type="text" placeholder="Enter client name"
+          style="background:transparent;border:none;border-bottom:2px solid #666;font-family:inherit;font-size:22px;font-weight:700;outline:none;width:320px;color:#1a1a1a;"
+          id="client-name"></h2>
+    </div>
+
+    <div class="form-body">
+      <div class="field-row"><label>Brand</label><input type="text" placeholder="Brand name"></div>
+      <div class="field-row"><label>Primary Contact</label><input type="text" placeholder="Full name"></div>
+      <div class="two-col">
+        <div class="field-row"><label>Contact Email</label><input type="email" placeholder="email@domain.com"></div>
+        <div class="field-row"><label>Contact Phone</label><input type="tel" placeholder="+1 (000) 000-0000"></div>
+      </div>
+      <div class="field-row double">
+        <label>Supporting Team Members (Internal)</label>
+        <textarea placeholder="Names and roles..."></textarea>
+      </div>
+      <div class="two-col">
+        <div class="field-row"><label>Contract Start Date</label><input type="date"></div>
+      </div>
+      <div class="field-row double">
+        <label>Active Services</label>
+        <textarea placeholder="List all active services..."></textarea>
+      </div>
+
+      <!-- GOALS TABLE -->
+      <div class="section-label">Client Primary Goals & Success Metrics</div>
+      <table class="goals-table">
+        <thead>
+          <tr>
+            <th style="width:50%">Client Primary Goals</th>
+            <th>Success Metrics</th>
+          </tr>
+        </thead>
+        <tbody id="goals-body">
+          <tr>
+            <td><input type="text" placeholder="Goal 1"></td>
+            <td><input type="text" placeholder="Metric 1"></td>
+          </tr>
+          <tr>
+            <td><input type="text" placeholder="Goal 2"></td>
+            <td><input type="text" placeholder="Metric 2"></td>
+          </tr>
+          <tr>
+            <td><input type="text" placeholder="Goal 3"></td>
+            <td><input type="text" placeholder="Metric 3"></td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="add-row-btn no-print" onclick="addGoalRow()">+ Add Goal</button>
+
+      <!-- RECURRING DELIVERABLES -->
+      <div class="section-label" style="margin-top:18px">Recurring Client Deliverables</div>
+      <ul class="checklist" id="deliverables-list">
+        <li><input type="checkbox"><input type="text" placeholder="Deliverable item..."></li>
+        <li><input type="checkbox"><input type="text" placeholder="Deliverable item..."></li>
+        <li><input type="checkbox"><input type="text" placeholder="Deliverable item..."></li>
+        <li><input type="checkbox"><input type="text" placeholder="Deliverable item..."></li>
+        <li><input type="checkbox"><input type="text" placeholder="Deliverable item..."></li>
+      </ul>
+      <button class="add-row-btn no-print" onclick="addDeliverable()">+ Add Deliverable</button>
+
+      <!-- RECURRING MEETINGS -->
+      <div class="section-label" style="margin-top:18px">Recurring Client Meetings & Who Needs to Attend</div>
+      <ul class="checklist" id="meetings-list">
+        <li><input type="checkbox"><input type="text" placeholder="Meeting name and attendees..."></li>
+        <li><input type="checkbox"><input type="text" placeholder="Meeting name and attendees..."></li>
+        <li><input type="checkbox"><input type="text" placeholder="Meeting name and attendees..."></li>
+        <li><input type="checkbox"><input type="text" placeholder="Meeting name and attendees..."></li>
+      </ul>
+      <button class="add-row-btn no-print" onclick="addMeeting()">+ Add Meeting</button>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="section-band" style="background:#3a3a3a;">
+      <span class="arrow" style="border-color:white;"></span>
+      <h2 style="color:white; font-size:18px;">Timeline</h2>
+      <span style="color:#aaa; font-size:12px; margin-left:8px;">Project timelines help keep track of the team's
+        progress.</span>
+    </div>
+    <div class="form-body" style="padding-top:14px; padding-bottom:14px;">
+      <table class="timeline-table">
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th>To Do</th>
+            <th>Commit Date</th>
+            <th>Approved By</th>
+            <th>Complete Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="phase-label">Phase 1</td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+          </tr>
+          <tr>
+            <td class="phase-label">Phase 2</td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+          </tr>
+          <tr>
+            <td class="phase-label">Phase 3</td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+          </tr>
+          <tr>
+            <td class="phase-label">Phase 4</td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+          </tr>
+          <tr>
+            <td class="phase-label">Phase 5</td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+          </tr>
+          <tr>
+            <td class="phase-label">Phase 6</td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+            <td><input type="text"></td>
+            <td><input type="date"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- WEEKLY REPORTING -->
+    <div class="week-header">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div><label>Reporting Week</label><br><input type="week" id="reporting-week"></div>
+        <div style="margin-left:24px"><label>Current Phase</label><br>
+          <select
+            style="background:transparent;border:none;border-bottom:1px solid #666;color:white;font-family:inherit;font-size:13px;padding:2px 4px;outline:none;cursor:pointer;">
+            <option value="">Select phase...</option>
+            <option>Phase 1</option>
+            <option>Phase 2</option>
+            <option>Phase 3</option>
+            <option>Phase 4</option>
+            <option>Phase 5</option>
+            <option>Phase 6</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-row">
+      <span>Progress Status:</span>
+      <button class="status-btn on-track" onclick="setStatus(this)">✓ ON TRACK</button>
+      <button class="status-btn at-risk" onclick="setStatus(this)">⚠ AT RISK</button>
+      <button class="status-btn on-hold" onclick="setStatus(this)">⏸ ON HOLD</button>
+    </div>
+
+    <div class="form-body">
+      <!-- THIS WEEK DELIVERABLES -->
+      <div class="section-label">This Week Client Deliverables</div>
+      <ul class="checklist" id="week-deliverables">
+        <li><input type="checkbox"><input type="text" placeholder="Deliverable..."></li>
+        <li><input type="checkbox"><input type="text" placeholder="Deliverable..."></li>
+        <li><input type="checkbox"><input type="text" placeholder="Deliverable..."></li>
+        <li><input type="checkbox"><input type="text" placeholder="Deliverable..."></li>
+      </ul>
+      <button class="add-row-btn no-print" onclick="addWeekDeliverable()">+ Add Deliverable</button>
+
+      <div class="section-label" style="margin-top:16px">Weekly Summary</div>
+      <div class="field-row double" style="margin-bottom:10px">
+        <label>Work Performed this Week</label>
+        <textarea class="full-textarea" style="margin-top:4px" placeholder="Describe work completed..."></textarea>
+      </div>
+      <div class="field-row double" style="margin-bottom:10px">
+        <label>Wins this Week 🏆</label>
+        <textarea class="full-textarea" style="margin-top:4px" rows="2" placeholder="Highlight wins..."></textarea>
+      </div>
+      <div class="field-row double" style="margin-bottom:10px">
+        <label>Issues / Blockers 🚧</label>
+        <textarea class="full-textarea" style="margin-top:4px" rows="2"
+          placeholder="Describe any blockers..."></textarea>
+      </div>
+      <div class="field-row">
+        <label>Client Responsiveness</label>
+        <select
+          style="flex:1;border:none;border-bottom:1px solid var(--border);background:transparent;font-family:inherit;font-size:13px;padding:2px 4px;outline:none;color:var(--dark);">
+          <option value="">Select...</option>
+          <option>Excellent – responds same day</option>
+          <option>Good – responds within 24hrs</option>
+          <option>Fair – responds within 48hrs</option>
+          <option>Poor – slow to respond</option>
+          <option>Unresponsive</option>
+        </select>
+      </div>
+
+      <!-- ACTIVE TASKS TABLE -->
+      <div class="section-label" style="margin-top:18px">Active Work & Task Execution</div>
+      <table class="tasks-table" id="tasks-table">
+        <thead>
+          <tr>
+            <th style="width:50%">Task Name & Description</th>
+            <th>Handoff Date</th>
+            <th>Person Responsible</th>
+          </tr>
+        </thead>
+        <tbody id="tasks-body">
+          <tr>
+            <td><input type="text" placeholder="Task description..."></td>
+            <td><input type="date"></td>
+            <td><input type="text" placeholder="Name"></td>
+          </tr>
+          <tr>
+            <td><input type="text" placeholder="Task description..."></td>
+            <td><input type="date"></td>
+            <td><input type="text" placeholder="Name"></td>
+          </tr>
+          <tr>
+            <td><input type="text" placeholder="Task description..."></td>
+            <td><input type="date"></td>
+            <td><input type="text" placeholder="Name"></td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="add-row-btn no-print" onclick="addTaskRow()">+ Add Task</button>
+
+      <!-- WHAT'S NEEDED -->
+      <div class="section-label" style="margin-top:18px">What's Needed from the Client</div>
+      <textarea class="full-textarea" rows="3" placeholder="List what you need from the client this week..."></textarea>
+
+      <div class="field-row double" style="margin-top:14px">
+        <label>Notes</label>
+        <textarea class="full-textarea" rows="3" placeholder="Additional notes..."></textarea>
+      </div>
+
+      <!-- NEXT ACTIONS -->
+      <div class="section-label" style="margin-top:18px">Next Actions / Awareness</div>
+      <table class="tasks-table">
+        <thead>
+          <tr>
+            <th style="width:50%">Upcoming Tasks</th>
+            <th>Person Responsible</th>
+            <th>Due Date</th>
+          </tr>
+        </thead>
+        <tbody id="next-actions-body">
+          <tr>
+            <td><input type="text" placeholder="Task..."></td>
+            <td><input type="text" placeholder="Name"></td>
+            <td><input type="date"></td>
+          </tr>
+          <tr>
+            <td><input type="text" placeholder="Task..."></td>
+            <td><input type="text" placeholder="Name"></td>
+            <td><input type="date"></td>
+          </tr>
+          <tr>
+            <td><input type="text" placeholder="Task..."></td>
+            <td><input type="text" placeholder="Name"></td>
+            <td><input type="date"></td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="add-row-btn no-print" onclick="addNextAction()">+ Add Action</button>
+
+      <!-- SUPPORT / ESCALATION -->
+      <div class="section-label" style="margin-top:18px">Support Needed / Escalation</div>
+      <div class="escalation-box">
+        <div class="field-row" style="border-color:#e0b0a0"><label>Risk Identified</label><input type="text"
+            placeholder="Describe the risk..."></div>
+        <div class="field-row double" style="border-color:#e0b0a0; margin-top:8px">
+          <label>Escalation Description</label>
+          <textarea class="full-textarea" rows="2" placeholder="Describe escalation details..."
+            style="margin-top:4px; border-color:#e0b0a0;"></textarea>
+        </div>
+        <div class="esc-grid">
+          <div class="field-row" style="border-color:#e0b0a0"><label>Escalate to Whom</label><input type="text"
+              placeholder="Name/role"></div>
+          <div class="field-row" style="border-color:#e0b0a0"><label>Date Escalated</label><input type="date"></div>
+          <div class="field-row" style="border-color:#e0b0a0"><label>Response Date</label><input type="date"></div>
+          <div class="field-row" style="border-color:#e0b0a0"><label>Initials</label><input type="text" placeholder="XX"
+              style="width:60px"></div>
+        </div>
+        <div class="field-row double" style="border-color:#e0b0a0; margin-top:8px">
+          <label>Action Taken</label>
+          <textarea class="full-textarea" rows="2" placeholder="Describe action taken..."
+            style="margin-top:4px; border-color:#e0b0a0;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- OWNER SIGN OFF -->
+    <div class="section-band gold-band">
+      <span class="arrow"></span>
+      <h2>Owner Sign Off</h2>
+    </div>
+
+    <div class="form-body">
+      <div class="signoff-row">
+        <div class="field-row"><label>Report Complete Date</label><input type="date"></div>
+        <div class="field-row"><label>Report Completed By</label><input type="text" placeholder="Full name"></div>
+      </div>
+
+      <div class="section-label">Confidence Level</div>
+      <div class="confidence-row">
+        <label class="conf-option">
+          <input type="radio" name="confidence" value="great">
+          <div>
+            <div class="conf-emoji">😄👍</div>
+            <div class="conf-label">Great</div>
+          </div>
+        </label>
+        <label class="conf-option">
+          <input type="radio" name="confidence" value="okay">
+          <div>
+            <div class="conf-emoji">🤔</div>
+            <div class="conf-label">Okay</div>
+          </div>
+        </label>
+        <label class="conf-option">
+          <input type="radio" name="confidence" value="concerned">
+          <div>
+            <div class="conf-emoji">🤦</div>
+            <div class="conf-label">Concerned</div>
+          </div>
+        </label>
+        <label class="conf-option">
+          <input type="radio" name="confidence" value="poor">
+          <div>
+            <div class="conf-emoji">😞</div>
+            <div class="conf-label">Poor</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="section-label" style="margin-top:16px">Notes to Leadership</div>
+      <textarea class="full-textarea" rows="4" placeholder="Notes for leadership review..."></textarea>
+
+      <div style="height:24px"></div>
+    </div>
+
+  </div>
+
+  <script>
+    function setStatus(btn) {
+      document.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function addGoalRow() {
+      const tbody = document.getElementById('goals-body');
+      const i = tbody.rows.length + 1;
+      const tr = tbody.insertRow();
+      tr.innerHTML = `<td><input type="text" placeholder="Goal ${i}"></td><td><input type="text" placeholder="Metric ${i}"></td>`;
+    }
+
+    function addDeliverable() {
+      const ul = document.getElementById('deliverables-list');
+      const li = document.createElement('li');
+      li.innerHTML = '<input type="checkbox"><input type="text" placeholder="Deliverable item...">';
+      ul.appendChild(li);
+    }
+
+    function addMeeting() {
+      const ul = document.getElementById('meetings-list');
+      const li = document.createElement('li');
+      li.innerHTML = '<input type="checkbox"><input type="text" placeholder="Meeting name and attendees...">';
+      ul.appendChild(li);
+    }
+
+    function addWeekDeliverable() {
+      const ul = document.getElementById('week-deliverables');
+      const li = document.createElement('li');
+      li.innerHTML = '<input type="checkbox"><input type="text" placeholder="Deliverable...">';
+      ul.appendChild(li);
+    }
+
+    function addTaskRow() {
+      const tbody = document.getElementById('tasks-body');
+      const tr = tbody.insertRow();
+      tr.innerHTML = '<td><input type="text" placeholder="Task description..."></td><td><input type="date"></td><td><input type="text" placeholder="Name"></td>';
+    }
+
+    function addNextAction() {
+      const tbody = document.getElementById('next-actions-body');
+      const tr = tbody.insertRow();
+      tr.innerHTML = '<td><input type="text" placeholder="Task..."></td><td><input type="text" placeholder="Name"></td><td><input type="date"></td>';
+    }
+
+    function clearForm() {
+      if (!confirm('Clear all form data?')) return;
+      document.querySelectorAll('input:not([type=radio]):not([type=checkbox]), textarea, select').forEach(el => el.value = '');
+      document.querySelectorAll('input[type=checkbox]').forEach(el => el.checked = false);
+      document.querySelectorAll('input[type=radio]').forEach(el => el.checked = false);
+      document.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
+    }
+  </script>
+</body>
+
+</html>
