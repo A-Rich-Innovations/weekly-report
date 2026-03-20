@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+<button onclick="test1()">Test 1 (location.href)</button>
+<button onclick="test2()">Test 2 (a.click)</button>
+<script>
+function test1() { window.location.href = 'mailto:?subject=test'; }
+function test2() { 
+  const a = document.createElement('a');
+  a.href = 'mailto:?subject=test2';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+</script>
+</body>
+</html>
